@@ -4,6 +4,7 @@ from collections import Counter
 from src.data   import load_data, split_data
 from src.tfidf  import Tfidf
 from src.search import SearchEngine
+from src.vali   import validate
 
 def main():
     parser = argparse.ArgumentParser()
@@ -22,6 +23,11 @@ def main():
     vec = Tfidf()
     vec.fit([doc.token for doc in train])
 
+    passed, report = validate(vec, train, test)
+    print(f"\n{report}\n")
+
+    if not passed: raise ValueError("TF-IDF 검증 실패: results/validation.txt 확인")
+
     print(f"사전 크기: {len(vec.voca)}")
 
     engine = SearchEngine([doc.text for doc in docs], vec)
@@ -37,7 +43,7 @@ def main():
         sni = " ".join(doc.text.split())[:200]
 
         print(
-            f"{rank}. 문서 {res['doc_id']} "
+            f"{rank}. 문서 {res['index']} "
             f"| 점수 {res['score']:.4f} "
         )
         textr.append(res['text'])

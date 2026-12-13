@@ -8,3 +8,5 @@
 - 단어 사전 및 TF 행렬 구현 [ 세부 문서 참고 ](/docs/word%20tf.md)
 - IDF 계산 및 TF-IDF 벡터 변환 구현
 - TF-IDF 기반 문서 검색 구현
+- 실제 데이터셋 연결 및 문서 검색 CLI 구현
+- sklearn 기반 TF-IDF 비교 검증 추가

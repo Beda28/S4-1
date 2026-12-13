@@ -1,0 +1,13 @@
+=== TF-IDF 검증 ===
+sklearn: 1.10.0
+smooth_idf=True, sublinear_tf=False, norm='l2'
+use_idf=True, dtype=float64, 동일 토큰과 사전 사용
+직접 구현과 sklearn 모두 Train에서만 학습
+IDF 최대 오차: 0.000000e+00
+Train 행렬 크기: (960, 15679)
+Train 최대 오차: 2.442491e-15
+Train 평균 오차: 7.480384e-20
+Test 행렬 크기: (240, 15679)
+Test 최대 오차: 2.220446e-16
+Test 평균 오차: 4.416642e-20
+결과: PASS (허용 오차 1e-06)
