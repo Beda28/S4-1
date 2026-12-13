@@ -1,56 +1,52 @@
-from src.prep   import prep
+import argparse
+from collections import Counter
+
+from src.data   import load_data, split_data
 from src.tfidf  import Tfidf
 from src.search import SearchEngine
 
 def main():
-    texts = [
-        "Space shuttle space",
-        "Space orbit",
-        "Baseball game",
-    ]
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--query", default="space shuttle")
+    parser.add_argument("--topk", type=int, default=5)
+    args = parser.parse_args()
 
-    docs = [prep(text) for text in texts]
+    print("데이터를 불러오는 중입니다.")
+    docs = load_data()
+    train, test = split_data(docs)
 
-    vector = Tfidf()
-    vector.fit(docs)
+    print(f"전체: {len(docs)}")
+    print(f"Train: {len(train)}, Test: {len(test)}")
+    print("주제별 문서 수: ", dict(Counter(doc.label for doc in docs)))
 
-    matrix = vector.count(docs)
-    tfidfm = vector.trans(docs)
+    vec = Tfidf()
+    vec.fit([doc.token for doc in train])
 
-    print("전처리 결과: ")
-    for token in docs: print(token)
+    print(f"사전 크기: {len(vec.voca)}")
 
-    print("\n단어 사전: ")
-    print(vector.voca)
+    engine = SearchEngine([doc.text for doc in docs], vec)
+    result = engine.search(args.query, args.topk)
+    textr  = []
 
-    print("\nTF 행렬: ")
-    print(matrix)
+    print(f"\n검색어: {args.query}")
 
-    print("\nIDF: ")
-    print(vector.idf.round(4))
-
-    print("\nTF-IDF 행렬: ")
-    print(tfidfm.round(4))
-
-    print("\n미등록 단어만 있는 문서: ")
-    print(vector.trans([prep("unknownword")]))
-
-    print("\n행렬 크기: ")
-    print(matrix.shape)
-
-    engine = SearchEngine(texts, vector)
-    query  = "game shuttle"
-    result = engine.search(query, topk=3)
-
-    print(f"\n검색어: {query}")
     if not result: print("관련 문서를 찾지 못했습니다.")
-    
+
     for rank, res in enumerate(result, start=1):
+        doc = docs[res["index"]]
+        sni = " ".join(doc.text.split())[:200]
+
         print(
-            f"{rank}. 문서 {res['index']} "
+            f"{rank}. 문서 {res['doc_id']} "
             f"| 점수 {res['score']:.4f} "
-            f"| {res['text']}"
         )
+        textr.append(res['text'])
+        print(sni)
+    
+    for t in textr:
+        print("\n\n==================================================\n\n")
+        print(t)
+        print("\n\n==================================================\n\n")
 
 if __name__ == "__main__":
     main()
