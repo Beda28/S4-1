@@ -1,21 +1,21 @@
 === 문서 분류 평가 ===
 모델: LogisticRegression(max_iter=1000, random_state=42)
-Train: 960, Test: 240
-Accuracy: 0.916667
-Macro F1: 0.916972
+Train: 480, Test: 120
+Accuracy: 0.825000
+Macro F1: 0.825000
 
                     precision    recall  f1-score   support
 
-     comp.graphics     0.9342    0.8875    0.9103        80
-rec.sport.baseball     0.9605    0.9125    0.9359        80
-         sci.space     0.8636    0.9500    0.9048        80
+     comp.graphics     0.8000    0.8000    0.8000        40
+rec.sport.baseball     0.8000    0.8000    0.8000        40
+         sci.space     0.8750    0.8750    0.8750        40
 
-          accuracy                         0.9167       240
-         macro avg     0.9195    0.9167    0.9170       240
-      weighted avg     0.9195    0.9167    0.9170       240
+          accuracy                         0.8250       120
+         macro avg     0.8250    0.8250    0.8250       120
+      weighted avg     0.8250    0.8250    0.8250       120
 
 레이블 순서: ['comp.graphics', 'rec.sport.baseball', 'sci.space']
 혼동 행렬 (행=실제, 열=예측):
-[[71  2  7]
- [ 2 73  5]
- [ 3  1 76]]
+[[32  5  3]
+ [ 6 32  2]
+ [ 2  3 35]]
