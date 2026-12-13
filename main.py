@@ -1,5 +1,6 @@
-from src.prep import prep
-from src.tfidf import Tfidf
+from src.prep   import prep
+from src.tfidf  import Tfidf
+from src.search import SearchEngine
 
 def main():
     texts = [
@@ -36,6 +37,20 @@ def main():
 
     print("\n행렬 크기: ")
     print(matrix.shape)
+
+    engine = SearchEngine(texts, vector)
+    query  = "game shuttle"
+    result = engine.search(query, topk=3)
+
+    print(f"\n검색어: {query}")
+    if not result: print("관련 문서를 찾지 못했습니다.")
+    
+    for rank, res in enumerate(result, start=1):
+        print(
+            f"{rank}. 문서 {res['index']} "
+            f"| 점수 {res['score']:.4f} "
+            f"| {res['text']}"
+        )
 
 if __name__ == "__main__":
     main()
