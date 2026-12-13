@@ -5,6 +5,7 @@ from src.data   import load_data, split_data
 from src.tfidf  import Tfidf
 from src.search import SearchEngine
 from src.vali   import validate
+from src.classi import classify
 
 def main():
     parser = argparse.ArgumentParser()
@@ -24,9 +25,11 @@ def main():
     vec.fit([doc.token for doc in train])
 
     passed, report = validate(vec, train, test)
-    print(f"\n{report}\n")
+    # print(f"\n{report}\n")
 
     if not passed: raise ValueError("TF-IDF 검증 실패: results/validation.txt 확인")
+
+    print(classify(vec, train, test))
 
     print(f"사전 크기: {len(vec.voca)}")
 
@@ -49,10 +52,10 @@ def main():
         textr.append(res['text'])
         print(sni)
     
-    for t in textr:
-        print("\n\n==================================================\n\n")
-        print(t)
-        print("\n\n==================================================\n\n")
+    # for t in textr:
+    #     print("\n\n==================================================\n\n")
+    #     print(t)
+    #     print("\n\n==================================================\n\n")
 
 if __name__ == "__main__":
     main()
